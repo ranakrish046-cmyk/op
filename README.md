@@ -29,3 +29,7 @@ Run `npm install`, then `npm start`, and open `http://localhost:10000`.
 Render free web services may sleep after inactivity and can restart. This is not guaranteed 24/7 hosting. A bot's outbound Minecraft connection does not guarantee the web service remains awake.
 
 If the server requires Microsoft authentication, do not put your Microsoft password into this project. Configure an appropriate supported authentication method securely.
+
+
+## Automatic reconnect
+After pressing Connect, the bot retries after unexpected disconnects. The delay starts at 5 seconds, increases up to 60 seconds, and stops after 12 consecutive attempts. Press Connect again to restart retries. Press Disconnect to disable retries immediately. This runs only while the Render service process is alive; it cannot prevent Render free-tier sleep or platform restarts.
