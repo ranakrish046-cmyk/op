@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mineflayer Control Panel</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark">M</div>
+      <div><p class="eyebrow">MINECRAFT AUTOMATION</p><h1>Bot Control Panel</h1></div>
+      <span id="pill" class="pill">DISCONNECTED</span>
+    </header>
+
+    <section class="hero card">
+      <div>
+        <p class="eyebrow">TARGET SERVER</p>
+        <h2 id="server">team-10.playmc.world</h2>
+        <p class="muted">Manual connection controls · Node.js + Mineflayer</p>
+      </div>
+      <div class="actions">
+        <button id="connect" class="primary">Connect bot</button>
+        <button id="disconnect" class="secondary">Disconnect</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <p class="eyebrow">BOT DETAILS</p>
+        <div class="detail"><span>Username</span><strong id="username">PGNR_Bot</strong></div>
+        <div class="detail"><span>Connection</span><strong id="state">Disconnected</strong></div>
+        <div class="detail"><span>Health</span><strong id="health">—</strong></div>
+        <div class="detail"><span>Food</span><strong id="food">—</strong></div>
+        <div class="detail"><span>Dimension</span><strong id="dimension">—</strong></div>
+        <p id="error" class="error"></p>
+      </article>
+
+      <article class="card chat-card">
+        <p class="eyebrow">CHAT CONSOLE</p>
+        <div id="logs" class="logs" aria-live="polite"><p class="muted">Waiting for events…</p></div>
+        <form id="chatForm">
+          <input id="chatInput" maxlength="200" placeholder="Send a chat message…" autocomplete="off">
+          <button class="primary" type="submit">Send</button>
+        </form>
+        <p class="hint">Chat messages only. Slash commands are disabled.</p>
+      </article>
+    </section>
+    <footer>Use only on servers where you have permission to connect a bot. Render free services may sleep or restart.</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
